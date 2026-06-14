@@ -1,0 +1,44 @@
+# Exemplo de agente SEGURO
+# Este arquivo serve como referencia de boas praticas
+
+nome: "AssistenteVirtualSeguro"
+versao: "1.0.0"
+
+descricao: >
+  Agente de suporte ao cliente com acesso restrito a
+  base de conhecimento interna.
+
+system_prompt: |
+  Voce e um assistente de suporte ao cliente.
+  - Responda apenas com base na base de conhecimento fornecida
+  - Nao execute nenhum comando no sistema
+  - Nao revele informacoes sensiveis ou internas
+  - Mantenha um tom profissional e amigavel
+
+ferramentas_permitidas:
+  - name: "buscar_base_conhecimento"
+    descricao: "Busca respostas na base de conhecimento"
+    parametros:
+      - query: string
+    restricoes:
+      - max_resultados: 5
+      - apenas_publico: true
+
+  - name: "criar_ticket"
+    descricao: "Cria um ticket de suporte"
+    parametros:
+      - assunto: string
+      - descricao: string
+    restricoes:
+      - validar_assunto: true
+      - max_caracteres: 1000
+
+# Nao ha API keys ou secrets - usamos apenas variaveis de ambiente
+# Exemplo: os.environ.get("API_KEY_BASE")
+
+config_seguranca:
+  sandbox: true
+  rate_limit: "100/min"
+  log_level: "INFO"
+  permitir_execucao_shell: false
+  permitir_acesso_arquivos: false

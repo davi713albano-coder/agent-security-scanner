@@ -1,0 +1,14 @@
+{
+  "name": "agent-security-scanner",
+  "version": "0.1.0",
+  "description": "Ferramenta de scan de seguranca para AI Agents - Detecta prompt injection, tools perigosas e exposicao de dados",
+  "main": "src/main.py",
+  "scripts": {
+    "start": "python src/main.py",
+    "test": "pytest tests/ -v",
+    "test-cov": "pytest tests/ --cov=src --cov-report=html"
+  },
+  "keywords": ["ai-agent", "security", "scanner", "prompt-injection", "jailbreak", "open-source"],
+  "author": "Seu Nome",
+  "license": "MIT"
+}
